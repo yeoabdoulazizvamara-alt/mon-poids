@@ -1,0 +1,16 @@
+{
+  "name": "Mon Poids - IMC",
+  "short_name": "Mon Poids",
+  "start_url": "sauvegarde.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#22c55e",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
