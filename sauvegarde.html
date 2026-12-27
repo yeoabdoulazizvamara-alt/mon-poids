@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ferkéssédougou</title>
+  <style>
+    body { background-color: #fff7e6; font-family: Arial; text-align: center; padding: 20px; }
+    h1 { color: green; }
+    button { background-color: orange; color: white; border: none; padding: 15px 25px; font-size: 18px; border-radius: 10px; margin-top: 10px; }
+    img { width: 90%; border-radius: 15px; }
+    input { padding: 12px; font-size: 16px; width: 80%; margin: 8px; border-radius: 8px; border: 1px solid #ccc; }
+    .box { background: white; padding: 20px; border-radius: 15px; margin-top: 30px; }
+    .menu a { background: green; color: white; padding: 10px 15px; border-radius: 8px; text-decoration: none; margin: 5px; }
+     html { scroll-behavior: smooth; }
+    body { padding-bottom: 90px; }
+    .barre {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: white; display: flex;
+  justify-content: space-around;
+  padding: 8px 0; z-index: 99;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+}
+.barre a {
+  text-decoration: none; color: #555;
+  font-size: 12px; text-align: center;
+    }
+  .page { display: none; }
+#accueil { display: block; }
+    h1 { font-size: 28px; }
+    #btnMenu { position: fixed; top: 10px; left: 15px; font-size: 22px; z-index: 10; }
+#menu { display: none; position: fixed; top: 50px; left: 10px; background: white; color: black; padding: 10px 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 10; text-align: left; }
+#menu p { margin: 15px 0; }
+    body.sombre { background: #121212; color: white; }
+body.sombre #menu { background: #222; color: white; }
+    body.sombre .page { background: #1e1e1e; color: white; }
+body.sombre .barre { background: #222; color: white; }
+    body.sombre .barre button { color: white; }
+    function theme() {
+document.body.classList.toggle("sombre");
+    }
+  </style>
+</head>
+<body>
+<div id="btnMenu" onclick="menu()">☰</div>
+<div id="menu">
+<p onclick="theme()">🌙 Luminosité</p>
+<p onclick="langue()">🌍 Langue : FR</p>
+  <div id="langues" style="display:none; padding-left:20px;">
+<p onclick="choisirLangue('fr')">🇫🇷 Français</p>
+<p onclick="choisirLangue('en')">🇬🇧 English</p>
+<p onclick="choisirLangue('es')">🇪🇸 Español</p>
+<p onclick="choisirLangue('ar')">🇸🇦 العربية</p>
+<p onclick="choisirLangue('zh')">🇨🇳 中文</p>
+  </div>
+<p onclick="aller('apropos');menu()">ℹ️ À propos</p>
+  <p id="tRappel">🔔 Rappel de pesée</p>
+<select id="jourRappel">
+  <option value="1" id="j1">Lundi</option>
+  <option value="2" id="j2">Mardi</option>
+  <option value="3" id="j3">Mercredi</option>
+  <option value="4" id="j4">Jeudi</option>
+  <option value="5" id="j5">Vendredi</option>
+  <option value="6" id="j6">Samedi</option>
+  <option value="0" id="j0">Dimanche</option>
+</select>
+<input type="time" id="heureRappel">
+<button id="tEnregistrer" onclick="enregistrerRappel()">Enregistrer</button>
+  </div>
+ <div class="page" id="accueil">
+  <h1>⚖️ Bienvenue sur mon IMC (Indice de Masse Corporelle)</h1>
+  <img  id="diapo" src="https://picsum.photos/400/250">
+  <p>Découvre si ton poids est adapté à ta taille, en quelques secondes.</p>
+<button onclick="aller('calcul')">▶ Commencer le calcul</button>
+  </div>
+  <div class="box page" id="calcul">
+    <h2>Mon Calculateur BMI</h2>
+    <input type="number" id="poids" placeholder="Poids en kg (ex: 65)">
+    <input type="number" id="taille" placeholder="Taille en m (ex: 1.75)">
+    <br>
+    <button onclick="calculer()">Calculer mon IMC</button>
+    <p id="resultat"></p>
+    <button id="btnPartager" onclick="partager()" style="display:none">📤 Partager</button>
+  </div>
+    <div class="box page" id="histo">
+    <h2>📜 Historique</h2>
+    <div id="historique">Aucun calcul pour le moment.</div>
+      <div id="graphique"></div>
+    <br>
+    <button onclick="effacer()">Effacer l'historique</button>
+  </div>
+    <div class="box page" id="apropos">
+    <h2>À propos de moi</h2>
+  <p>Je m'appelle Aziz, étudiant en BTS IDA 1.</p>
+  <p>Ceci est ma première application Android, créée sur mon téléphone.</p>
+  <p>Bienvenue à mon IMC !</p>
+      <h2>📊 C'est quoi l'IMC ?</h2>
+      <p>L'IMC, c'est l'Indice de Masse Corporelle. Il permet de savoir si ton poids est normal par rapport à ta taille. On le calcule ainsi : poids ÷ (taille × taille).</p>
+<p>Moins de 18,5 : Maigreur</p>
+<p>18,5 à 25 : Poids normal ✅</p>
+<p>25 à 30 : Surpoids</p>
+<p>Plus de 30 : Obésité</p>
+<h2>💪 Santé de l'homme</h2>
+<p>💧 Bois 1,5 à 2 litres d'eau par jour</p>
+<p>🏃 Marche ou fais du sport 30 minutes par jour</p>
+<p>🥗 Mange équilibré, évite trop de sucre et de gras</p>
+<p>😴 Dors 7 à 8 heures par nuit</p>
+<p>🚭 Évite l'alcool et la cigarette</p>
+</div>
+  <div class="barre">
+  <a href="#" onclick="aller('accueil')">🏠<br>Accueil</a>
+  <a href="#" onclick="aller('calcul')">⚖️<br>Calcul</a>
+  <a href="#" onclick="aller('histo')">📜<br>Historique</a>
+  <a href="#" onclick="aller('apropos')">👤<br>À propos</a>
+  </div>
+    <script>
+    function calculer() {
+      let poids = document.getElementById("poids").value;
+      let taille = document.getElementById("taille").value;
+      if (!poids || !taille) {
+  alert({fr:"Remplis le poids et la taille !", en:"Fill in weight and height!", es:"¡Rellena el peso y la altura!", ar:"املأ الوزن والطول!", zh:"请填写体重和身高！"}[langueActuelle]);
+  return;
+      }
+      let imc = poids / (taille * taille);
+      let message = "";
+      if (imc < 18.5) message = "Tu es maigre";
+      else if (imc < 25) message = "Poids normal ✅";
+      else if (imc < 30) message = "Surpoids";
+      else message = "Obésité";
+      document.getElementById("resultat").innerHTML = "Ton IMC est : <b>" + imc.toFixed(1) + "</b><br>" + message;
+    let conseil = "";
+    let couleur = "";
+    if (imc < 18.5) { conseil = "Mange plus de féculents et de protéines."; couleur = "orange"; }
+    else if (imc < 25) { conseil = "Continue comme ça, bois de l'eau et bouge chaque jour."; couleur = "green"; }
+    else if (imc < 30) { conseil = "Réduis le sucre, marche 30 minutes par jour."; couleur = "orange"; }
+    else { conseil = "Va voir un médecin pour un suivi."; couleur = "red"; }
+      let cat = imc < 18.5 ? 0 : imc < 25 ? 1 : imc < 30 ? 2 : 3;
+let res = {
+  fr: ["Maigreur","Poids normal","Surpoids","Obésité","Mange plus équilibré et en quantité suffisante.","Bravo, continue comme ça ! 💪","Fais du sport et réduis le sucre et le gras.","Va voir un médecin pour un suivi."],
+  en: ["Underweight","Normal weight","Overweight","Obesity","Eat more, with balanced meals.","Well done, keep it up! 💪","Exercise and cut down on sugar and fat.","See a doctor for follow-up."],
+  es: ["Bajo peso","Peso normal","Sobrepeso","Obesidad","Come más, con comidas equilibradas.","¡Bravo, sigue así! 💪","Haz deporte y reduce el azúcar y la grasa.","Consulta a un médico."],
+  ar: ["نقص الوزن","وزن طبيعي","زيادة الوزن","السمنة","كل أكثر، بوجبات متوازنة.","أحسنت، استمر هكذا! 💪","مارس الرياضة وقلل السكر والدهون.","راجع طبيباً للمتابعة."],
+  zh: ["偏瘦","体重正常","超重","肥胖","多吃一点，保持饮食均衡。","做得好，继续保持！💪","多运动，减少糖和脂肪。","请去看医生。"]
+}[langueActuelle];
+let debut = {fr:"Ton IMC est : ", en:"Your BMI is: ", es:"Tu IMC es: ", ar:"مؤشر كتلة جسمك هو: ", zh:"你的 BMI 是："}[langueActuelle];
+message = res[cat];
+conseil = res[cat + 4];
+document.getElementById("resultat").innerHTML = debut + imc.toFixed(2) + " - " + message;
+    let r = document.getElementById("resultat");
+    r.style.color = couleur;
+    r.innerHTML += "<br><small>" + conseil + "</small>";
+      let min = (18.5 * taille * taille).toFixed(1);
+let max = (25 * taille * taille).toFixed(1);
+let ideal = {fr:"⚖️ Poids idéal : entre ", en:"⚖️ Ideal weight: between ", es:"⚖️ Peso ideal: entre ", ar:"⚖️ الوزن المثالي: بين ", zh:"⚖️ 理想体重："}[langueActuelle];
+let et = {fr:" et ", en:" and ", es:" y ", ar:" و ", zh:" 到 "}[langueActuelle];
+r.innerHTML += "<br>" + ideal + min + " kg" + et + max + " kg";
+      document.getElementById("btnPartager").style.display = "block";
+    let date = new Date().toLocaleDateString("fr-FR");
+    let ligne = date + " : " + document.getElementById("poids").value + " kg, IMC " + imc.toFixed(1);
+    let histo = JSON.parse(localStorage.getItem("histo") || "[]");
+    histo.unshift(ligne);
+    localStorage.setItem("histo", JSON.stringify(histo));
+    afficher();
+    }
+    function afficher() {
+  let histo = JSON.parse(localStorage.getItem("histo") || "[]");
+  if (histo.length == 0) {
+    document.getElementById("historique").innerHTML = "Aucun calcul pour le moment.";
+  } else {
+    document.getElementById("historique").innerHTML = histo.join("<br>");
+    let g = document.getElementById("graphique");
+g.innerHTML = "";
+g.style.display = "flex";
+g.style.alignItems = "flex-end";
+g.style.justifyContent = "center";
+histo.forEach(function(ligne) {
+  let v = parseFloat(ligne.split("IMC ")[1]);
+  if (v) {
+    let barre = document.createElement("div");
+    barre.style.height = (v * 4) + "px";
+    barre.style.width = "30px";
+    barre.style.background = "#4CAF50";
+    barre.style.margin = "2px";
+    barre.style.borderRadius = "4px 4px 0 0";
+    g.appendChild(barre);
+  }
+});
+  }
+}
+function effacer() {
+  localStorage.removeItem("histo");
+  afficher();
+}
+afficher();
+function aller(id) {
+  let pages = document.querySelectorAll(".page");
+  pages.forEach(p => p.style.display = "none");
+  document.getElementById(id).style.display = "block";
+  window.scrollTo(0, 0);
+      }
+      let photos = [
+  "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800",
+  "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=800",
+  "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800",
+  "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800",
+  "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800"
+];
+let num = 0;
+setInterval(function() {
+  num = (num + 1) % photos.length;
+  document.getElementById("diapo").src = photos[num];
+}, 3000);
+      function menu() {
+let m = document.getElementById("menu");
+m.style.display = m.style.display == "block" ? "none" : "block";
+}
+      function theme() {
+document.body.classList.toggle("sombre");
+      }
+      document.addEventListener("click", function(e) {
+  let m = document.getElementById("menu");
+  if (!e.target.closest("#menu") && e.target.textContent.trim() != "☰") {
+    m.style.display = "none";
+  }
+});
+      function langue() {
+  let l = document.getElementById("langues");
+  if (l.style.display == "block") {
+    l.style.display = "none";
+  } else {
+    l.style.display = "block";
+  }
+}
+      let langueActuelle = "fr";
+function choisirLangue(code) {
+  langueActuelle = code;
+  localStorage.setItem("langue", code);
+  let t = {
+    fr: {titre:"Bienvenue sur IMC (Indice de Masse Corporelle)", texte:"Découvre si ton poids est adapté à ta taille, en quelques secondes.", bouton:"▶ Commencer le calcul", nav:["🏠<br>Accueil","⚖️<br>Calcul","📜<br>Historique","👤<br>À propos"], lum:"🌙 Luminosité", lang:"🌍 Langue : FR", apropos:"ℹ️ À propos"},
+    en: {titre:"Welcome to BMI (Body Mass Index)", texte:"Find out if your weight fits your height, in a few seconds.", bouton:"▶ Start calculation", nav:["🏠<br>Home","⚖️<br>Calculate","📜<br>History","👤<br>About"], lum:"🌙 Brightness", lang:"🌍 Language: EN", apropos:"ℹ️ About"},
+    es: {titre:"Bienvenido a IMC (Índice de Masa Corporal)", texte:"Descubre si tu peso es adecuado para tu altura, en pocos segundos.", bouton:"▶ Empezar el cálculo", nav:["🏠<br>Inicio","⚖️<br>Calcular","📜<br>Historial","👤<br>Acerca de"], lum:"🌙 Brillo", lang:"🌍 Idioma: ES", apropos:"ℹ️ Acerca de"},
+    ar: {titre:"مرحباً بك في مؤشر كتلة الجسم", texte:"اكتشف ما إذا كان وزنك مناسباً لطولك، في بضع ثوانٍ.", bouton:"▶ ابدأ الحساب", nav:["🏠<br>الرئيسية","⚖️<br>الحساب","📜<br>السجل","👤<br>حول"], lum:"🌙 السطوع", lang:"🌍 اللغة: AR", apropos:"ℹ️ حول"},
+    zh: {titre:"欢迎使用 BMI（身体质量指数）", texte:"几秒钟内了解你的体重是否适合你的身高。", bouton:"▶ 开始计算", nav:["🏠<br>首页","⚖️<br>计算","📜<br>历史","👤<br>关于"], lum:"🌙 亮度", lang:"🌍 语言: ZH", apropos:"ℹ️ 关于"}
+  };
+  let x = t[code];
+  document.querySelector("#accueil h1").innerHTML = x.titre;
+  document.querySelector("#accueil p").innerHTML = x.texte;
+  document.querySelector("#accueil button").innerHTML = x.bouton;
+  let boutons = document.querySelectorAll(".barre > *");
+  for (let i = 0; i < 4; i++) boutons[i].innerHTML = x.nav[i];
+  let items = document.querySelectorAll("#menu > p");
+  items[0].innerHTML = x.lum;
+  items[1].innerHTML = x.lang;
+  items[2].innerHTML = x.apropos;
+  let r = {
+fr:["🔔 Rappel de pesée","Enregistrer","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche","📤 Partager"],
+en:["🔔 Weigh-in reminder","Save","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday","📤 Share"],
+es:["🔔 Recordatorio de peso","Guardar","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo","📤 Compartir"],
+ar:["🔔 تذكير بالوزن","حفظ","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد","📤 مشاركة"],
+zh:["🔔 称重提醒","保存","星期一","星期二","星期三","星期四","星期五","星期六","星期日","📤 分享"]
+}[code];
+document.getElementById("tRappel").textContent = r[0];
+document.getElementById("tEnregistrer").textContent = r[1];
+document.getElementById("j1").textContent = r[2];
+document.getElementById("j2").textContent = r[3];
+document.getElementById("j3").textContent = r[4];
+document.getElementById("j4").textContent = r[5];
+document.getElementById("j5").textContent = r[6];
+document.getElementById("j6").textContent = r[7];
+document.getElementById("j0").textContent = r[8];
+document.getElementById("btnPartager").textContent = r[9];
+  let c = {
+  fr: ["Mon Calculateur BMI", "Poids en kg (ex: 65)", "Taille en m (ex: 1.75)", "Calculer mon IMC"],
+  en: ["My BMI Calculator", "Weight in kg (e.g. 65)", "Height in m (e.g. 1.75)", "Calculate my BMI"],
+  es: ["Mi Calculadora IMC", "Peso en kg (ej: 65)", "Altura en m (ej: 1.75)", "Calcular mi IMC"],
+  ar: ["حاسبة مؤشر كتلة الجسم", "الوزن بالكيلوغرام (مثال: 65)", "الطول بالمتر (مثال: 1.75)", "احسب المؤشر"],
+  zh: ["我的 BMI 计算器", "体重（公斤，例如：65）", "身高（米，例如：1.75）", "计算我的 BMI"]
+}[code];
+document.querySelector("#calcul h1, #calcul h2").innerHTML = c[0];
+let champs = document.querySelectorAll("#calcul input");
+champs[0].placeholder = c[1];
+champs[1].placeholder = c[2];
+document.querySelector("#calcul button").innerHTML = c[3];
+  let h = {
+  fr: ["📜 Historique", "Effacer l'historique"],
+  en: ["📜 History", "Clear history"],
+  es: ["📜 Historial", "Borrar el historial"],
+  ar: ["📜 السجل", "مسح السجل"],
+  zh: ["📜 历史记录", "清除历史记录"]
+}[code];
+document.querySelector("#histo h2").innerHTML = h[0];
+document.querySelector("#histo button").innerHTML = h[1];
+  let a = {
+  fr: ["À propos de moi","Je m'appelle Aziz, étudiant en BTS IDA 1.","Ceci est ma première application Android, créée sur mon téléphone.","Bienvenue à mon IMC !","📊 C'est quoi l'IMC ?","L'IMC, c'est l'Indice de Masse Corporelle. Il permet de savoir si ton poids est adapté à ta taille.","Moins de 18,5 : Maigreur","18,5 à 25 : Poids normal ✅","25 à 30 : Surpoids","Plus de 30 : Obésité","💪 Santé de l'homme","💧 Bois 1,5 à 2 litres d'eau par jour","🏃 Marche ou fais du sport 30 minutes par jour","🥗 Mange équilibré, évite trop de sucre et de gras","😴 Dors 7 à 8 heures par nuit","🚫 Évite l'alcool et la cigarette"],
+  en: ["About me","My name is Aziz, a BTS IDA 1 student.","This is my first Android app, created on my phone.","Welcome to my BMI!","📊 What is BMI?","BMI is the Body Mass Index. It tells you if your weight suits your height.","Under 18.5: Underweight","18.5 to 25: Normal weight ✅","25 to 30: Overweight","Over 30: Obesity","💪 Men's health","💧 Drink 1.5 to 2 liters of water a day","🏃 Walk or exercise 30 minutes a day","🥗 Eat balanced meals, avoid too much sugar and fat","😴 Sleep 7 to 8 hours a night","🚫 Avoid alcohol and cigarettes"],
+  es: ["Sobre mí","Me llamo Aziz, estudiante de BTS IDA 1.","Esta es mi primera aplicación Android, creada en mi teléfono.","¡Bienvenido a mi IMC!","📊 ¿Qué es el IMC?","El IMC es el Índice de Masa Corporal. Permite saber si tu peso es adecuado para tu altura.","Menos de 18,5: Bajo peso","18,5 a 25: Peso normal ✅","25 a 30: Sobrepeso","Más de 30: Obesidad","💪 Salud del hombre","💧 Bebe de 1,5 a 2 litros de agua al día","🏃 Camina o haz deporte 30 minutos al día","🥗 Come equilibrado, evita demasiado azúcar y grasa","😴 Duerme de 7 a 8 horas por noche","🚫 Evita el alcohol y el cigarrillo"],
+  ar: ["عني","اسمي عزيز، طالب في BTS IDA 1.","هذا أول تطبيق أندرويد لي، صنعته على هاتفي.","مرحباً بك في مؤشر كتلة جسمي!","📊 ما هو مؤشر كتلة الجسم؟","هو مؤشر كتلة الجسم. يسمح بمعرفة ما إذا كان وزنك مناسباً لطولك.","أقل من 18,5: نقص الوزن","18,5 إلى 25: وزن طبيعي ✅","25 إلى 30: زيادة الوزن","أكثر من 30: السمنة","💪 صحة الرجل","💧 اشرب من 1,5 إلى 2 لتر ماء في اليوم","🏃 امشِ أو مارس الرياضة 30 دقيقة في اليوم","🥗 كل بتوازن، تجنب الكثير من السكر والدهون","😴 نم من 7 إلى 8 ساعات في الليلة","🚫 تجنب الكحول والسجائر"],
+  zh: ["关于我","我叫 Aziz，是 BTS IDA 1 的学生。","这是我的第一个安卓应用，是在手机上做的。","欢迎使用我的 BMI！","📊 什么是 BMI？","BMI 是身体质量指数。它可以判断你的体重是否适合你的身高。","低于 18,5：偏瘦","18,5 到 25：体重正常 ✅","25 到 30：超重","超过 30：肥胖","💪 男性健康","💧 每天喝 1,5 到 2 升水","🏃 每天步行或运动 30 分钟","🥗 饮食均衡，少吃糖和脂肪","😴 每晚睡 7 到 8 小时","🚫 避免酒精和香烟"]
+}[code];
+let textes = document.querySelectorAll("#apropos h2, #apropos p");
+for (let i = 0; i < a.length; i++) textes[i].innerHTML = a[i];
+  document.dir = (code == "ar") ? "rtl" : "ltr";
+  document.getElementById("langues").style.display = "none";
+}
+  choisirLangue(localStorage.getItem("langue") || "fr");
+      function partager() {
+  let texte = document.getElementById("resultat").innerText;
+  if (navigator.share) {
+    navigator.share({title: "Mon IMC", text: texte});
+  } else {
+    navigator.clipboard.writeText(texte);
+    alert({fr:"Résultat copié !",en:"Result copied!",es:"¡Resultado copiado!",ar:"تم نسخ النتيجة!",zh:"结果已复制！"}[localStorage.getItem("langue")||"fr"]);
+  }
+      }
+      function enregistrerRappel() {
+  let jour = document.getElementById("jourRappel").value;
+  let heure = document.getElementById("heureRappel").value;
+  if (!heure) { alert({fr:"Choisis une heure !",en:"Choose a time!",es:"¡Elige una hora!",ar:"اختر وقتًا!",zh:"请选择时间！"}[localStorage.getItem("langue")||"fr"]); return; }
+  localStorage.setItem("rappelJour", jour);
+  localStorage.setItem("rappelHeure", heure);
+        localStorage.removeItem("dernierRappel");
+  if (window.Notification) Notification.requestPermission();
+  alert({fr:"Rappel enregistré 🔔",en:"Reminder saved 🔔",es:"Recordatorio guardado 🔔",ar:"تم حفظ التذكير 🔔",zh:"提醒已保存 🔔"}[localStorage.getItem("langue")||"fr"]);
+      }
+      setInterval(function() {
+  let j = localStorage.getItem("rappelJour");
+  let h = localStorage.getItem("rappelHeure");
+  if (!j || !h) return;
+  let now = new Date();
+  let hh = String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0");
+  let cle = now.toDateString();
+  if (now.getDay() == j && hh >= h && localStorage.getItem("dernierRappel") != cle) {
+    localStorage.setItem("dernierRappel", cle);
+    if (window.Notification && Notification.permission == "granted") {
+    alert({fr:"⚖️ C'est l'heure de te peser !",en:"⚖️ Time to weigh yourself!",es:"⚖️ ¡Es hora de pesarte!",ar:"⚖️ حان وقت الوزن!",zh:"⚖️ 该称重了！"}[localStorage.getItem("langue")||"fr"]);
+    } else {
+      alert({fr:"⚖️ C'est l'heure de te peser !",en:"⚖️ Time to weigh yourself!",es:"⚖️ ¡Es hora de pesarte!",ar:"⚖️ حان وقت الوزن!",zh:"⚖️ 该称重了！"}[localStorage.getItem("langue")||"fr"]);
+    }
+  }
+}, 30000);
+  </script>
+
+</body>
+</html>
