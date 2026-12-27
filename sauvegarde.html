@@ -342,6 +342,30 @@ for (let i = 0; i < a.length; i++) textes[i].innerHTML = a[i];
   }
 }, 30000);
   </script>
+  <script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+setInterval(async function() {
+  let j = localStorage.getItem("rappelJour");
+  let h = localStorage.getItem("rappelHeure");
+  if (!j || !h) return;
+  let now = new Date();
+  let hh = String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0");
+  let cle = now.toDateString() + h;
+  if (now.getDay() == j && hh >= h && localStorage.getItem("dernierRappelSW") != cle) {
+    localStorage.setItem("dernierRappelSW", cle);
+    let reg = await navigator.serviceWorker.ready;
+    if (Notification.permission === "granted") {
+      reg.showNotification("Mon Poids", {
+        body: "⚖️ C'est l'heure de te peser !",
+        icon: "file_0000000064a491f4acad34de3e47cf5e.png",
+        vibrate: [300,100,300,100,300]
+      });
+    }
+  }
+}, 10000);
+    </script>
 
 </body>
 </html>
